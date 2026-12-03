@@ -1,0 +1,39 @@
+{
+  "name": "godzink-sanity",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio (headless CMS) for Godz Ink Tattoos & Piercings – SEO/AEO-first content model with pages, blog, categories, services, portfolio, FAQs and local-business data.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "deploy-graphql": "sanity graphql deploy",
+    "typecheck": "tsc --noEmit",
+    "import:wordpress": "sanity exec scripts/import-wordpress.ts --with-user-token",
+    "schema:extract": "sanity schema extract --force",
+    "typegen": "sanity schema extract --force && sanity typegen generate"
+  },
+  "keywords": [
+    "sanity",
+    "seo",
+    "aeo",
+    "tattoo",
+    "headless-cms"
+  ],
+  "dependencies": {
+    "@sanity/vision": "^6.27.0",
+    "groq": "^6.27.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "typescript": "^6.0.3"
+  }
+}
