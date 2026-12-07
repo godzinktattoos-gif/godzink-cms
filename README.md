@@ -83,9 +83,43 @@ These fields help ChatGPT, Perplexity, Google AI Overviews, Gemini and Claude qu
 
 ---
 
+## Website (`web/`)
+
+A complete Next.js 16 front end for the CMS lives in `web/`. It renders every document type, outputs the metadata and JSON-LD, and serves `robots.txt`, `sitemap.xml` and `llms.txt`.
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+**Two data modes:**
+
+| `web/.env` | Data source |
+| --- | --- |
+| `SANITY_PROJECT_ID` empty (default) | **Local mode.** The site runs the real GROQ queries (via `groq-js`) against the migrated content in `scripts/seed-data.ts`, with images from `migration/assets/`. No Sanity account needed. Good for previews and design work. |
+| `SANITY_PROJECT_ID` set | **Live mode.** The same queries run against your Sanity dataset, so Studio edits show up on the site within 60 seconds (ISR). |
+
+`web/` imports the shared `lib/` code directly (`@cms/*`), so the queries, URLs, SEO tags and structured data are identical in the Studio previews and on the site.
+
+| Route | Renders |
+| --- | --- |
+| `/` and `/{slug}/` | Page-builder pages (13 section types), with the AEO answer box and breadcrumbs. Studio redirects are applied here. |
+| `/blog/`, `/blog/{slug}/`, `/blog/category/{slug}/` | Blog index, posts (author box, related posts and services, HowTo steps) and categories. Empty archives are `noindex`. |
+| `/tattoos/{slug}/`, `/piercing/{slug}/` | Service landing pages. Only rendered when **Has its own page** is on. |
+| `/artists/{slug}/` | Artist profile with E-E-A-T facts and portfolio. |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt` | Generated from Site settings. |
+
+The booking form opens WhatsApp with a pre-filled message. It doesn't store customer data on the server.
+
+**Deploying:** import the repo into Vercel and set the root directory to `web`. Add `SANITY_PROJECT_ID` and `SANITY_DATASET` (the public URL comes from **Site settings → Website URL**), then add the domain under Sanity **API → CORS origins**.
+
+---
+
 ## Connecting a website (`lib/`)
 
-The `lib/` folder doesn't depend on any framework, so you can copy it into a Next.js, Astro or Remix site.
+The `lib/` folder doesn't depend on any framework. `web/` uses it, and you can also copy it into an Astro or Remix site.
 
 | File | Purpose |
 | --- | --- |

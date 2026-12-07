@@ -314,8 +314,9 @@ export function jsonLdForDocument(s: SettingsLike, doc: DocLike) {
       break
     }
     case 'service': {
-      const listPath = doc.serviceType === 'piercing' ? '/piercing/' : '/find-your-style/'
-      trail.push({name: doc.serviceType === 'piercing' ? 'Piercing' : 'Tattoo styles', path: listPath}, {name: doc.title || '', path})
+      // Parent crumb must be a real page: tattoo styles live on /find-your-style/, piercing has no index page.
+      if (doc.serviceType !== 'piercing') trail.push({name: 'Find Your Style', path: '/find-your-style/'})
+      trail.push({name: doc.title || '', path})
       nodes.push(
         clean({
           '@type': 'Service',
@@ -341,7 +342,7 @@ export function jsonLdForDocument(s: SettingsLike, doc: DocLike) {
       break
     }
     case 'person': {
-      trail.push({name: 'Artists', path: '/artists/'}, {name: doc.name || '', path})
+      trail.push({name: 'About Us', path: '/about-us/'}, {name: doc.name || '', path})
       const node = personNode(s, doc)
       webPage.mainEntity = {'@id': node['@id']}
       nodes.push(node)

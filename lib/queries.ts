@@ -61,7 +61,7 @@ const sections = /* groq */ `sections[hidden != true]{
     "backgroundImages": backgroundImages[]${image},
     "primaryCta": primaryCta${linkFields},
     "secondaryCta": secondaryCta${linkFields},
-    "offers": offers[]->[active == true && (!defined(validFrom) || validFrom <= now()) && (!defined(validThrough) || validThrough >= now())]{
+    "offers": *[_type == "offer" && _id in ^.offers[]._ref && active == true && (!defined(validFrom) || validFrom <= now()) && (!defined(validThrough) || validThrough >= now())] | order(discountValue desc){
       _id, title, discountValue, discountType, description, validThrough
     }
   },

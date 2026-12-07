@@ -16,5 +16,5 @@
     "types": ["node"]
   },
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "dist", ".sanity"]
+  "exclude": ["node_modules", "dist", ".sanity", "web"]
 }
