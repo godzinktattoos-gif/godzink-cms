@@ -2,8 +2,10 @@ import 'server-only'
 import {createClient, type QueryParams} from '@sanity/client'
 import {localFetch} from './local-dataset'
 
-const projectId = process.env.SANITY_PROJECT_ID || process.env.SANITY_STUDIO_PROJECT_ID || ''
-const dataset = process.env.SANITY_DATASET || process.env.SANITY_STUDIO_DATASET || 'production'
+// Also accepts the NEXT_PUBLIC_ names that Vercel's Sanity integration sets.
+const env = process.env
+const projectId = env.SANITY_PROJECT_ID || env.NEXT_PUBLIC_SANITY_PROJECT_ID || env.SANITY_STUDIO_PROJECT_ID || ''
+const dataset = env.SANITY_DATASET || env.NEXT_PUBLIC_SANITY_DATASET || env.SANITY_STUDIO_DATASET || 'production'
 const apiVersion = process.env.SANITY_API_VERSION || '2025-10-01'
 
 /** True when a real Sanity project is configured; otherwise the bundled migrated content is used. */
